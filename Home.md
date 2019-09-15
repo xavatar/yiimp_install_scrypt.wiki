@@ -23,3 +23,32 @@ replace daemon by the name of daemoncoin
 **Question : How to leave a screen ?**<br />
 Answer : CTRL + A (press once) then CTRL + D (press once)
 
+**Question : Error YIIMP : Blank page to access admin panel
+Answer : 
+First Solution : 
+* Enter the Public IP of the system you will use to access the admin panel (NOT IP of your VPS) in file : /var/web/serverconfig.php (line = YAAMP_ADMIN_IP)
+* Verify the url : http://mypool.com/site/xxxxxxxxx
+* Look /var/log/debug.log if error msg
+* Look /var/log/nginx/xxxxxxxx.app-error.log if error msg
+
+Second Solution :
+* Change file /var/web/yaamp/modules/site/SiteController.php to original from GitHub (https://github.com/tpruvot/yiimp)
+* If you change the file SiteController.php to original from GitHub, you must use "AdminRights" to access admin panel (like this : example.com/site/AdminRights)
+
+If you want change the name to access "admin panel", you must : 
+* Edit the file /var/web/yaamp/modules/site/SiteController.php => line 11
+* Replace "public function actionAdminRights()" by "public function actionXXXXXXXX()" like this for example : "public function actionadmpanel()"
+* So now, the url to access admin panel is : example.com/site/admpanel
+
+Error List : 
+* Check :  /var/log/debug.log 
+*
+* Error => CWebApp: Unable to resolve the request "xxxxxxxx" => Error in the url 
+* Add "site" => http://mypool.com/site/xxxxxxxx
+*
+* Error => The system is unable to find the requested action "xxxxxxxx" => * Error in the name of admin panel
+* Look /var/web/yaamp/modules/site/SiteController.php => line 11 and verify the name after "public function actionYYYYYYYY"
+* http://mypool.com/site/YYYYYYYY
+*
+* Error => admin connect failure from 185.164.233.185 => Your IP is not authorized
+* Enter the Public IP of the system you will use to access the admin panel (NOT IP of your VPS) in file : /var/web/serverconfig.php (line = YAAMP_ADMIN_IP)
