@@ -23,7 +23,7 @@ replace daemon by the name of daemoncoin
 **Question : How to leave a screen ?**<br />
 Answer : CTRL + A (press once) then CTRL + D (press once)
 
-**Question : Error YIIMP : Blank page to access admin panel
+**Question : Error YIIMP : Blank page to access admin panel<br />
 Answer : 
 First Solution : 
 * Enter the Public IP of the system you will use to access the admin panel (NOT IP of your VPS) in file : /var/web/serverconfig.php (line = YAAMP_ADMIN_IP)
